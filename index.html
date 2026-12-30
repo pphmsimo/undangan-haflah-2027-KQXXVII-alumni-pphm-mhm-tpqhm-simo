@@ -1,362 +1,574 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haflah Akhirussanah 
-Pon Pes - Madrasah - TPQ
-HIDAYATUL MUBTADI'IEN
-Simo - Kedungwaru - Tulungagung</title>
-  <style>
-    :root {
-      --bg: #122116;
-      --accent: #2f5d3a;
-      --gold: #f5d76e;
-      --text: #1c241e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      padding: 0 0 92px;
-      overflow-x: hidden;
-    }
-    .wrap {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      background: #ffffff;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    /* Efek Mengkilap (Glossy Shimmer Sweep + Kilau Emas Halus) */
-    .sparkle-layer {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 520px;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 15;
-      overflow: hidden;
-    }
-    .gloss-sweep {
-      position: absolute;
-      top: -20%;
-      left: -65%;
-      width: 55%;
-      height: 140%;
-      background: linear-gradient(
-        110deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 250, 220, 0.14) 38%,
-        rgba(255, 255, 255, 0.52) 50%,
-        rgba(245, 215, 110, 0.18) 62%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      transform: rotate(12deg);
-      animation: glossMove 4.6s ease-in-out infinite;
-    }
-    @keyframes glossMove {
-      0% { left: -75%; opacity: 0; }
-      20% { opacity: 0.9; }
-      75% { opacity: 0.85; }
-      100% { left: 125%; opacity: 0; }
-    }
-    .star {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      background: radial-gradient(circle, #ffffff 0%, #f5d76e 50%, rgba(245, 215, 110, 0) 80%);
-      border-radius: 50%;
-      box-shadow: 0 0 12px 3px rgba(255, 240, 170, 0.85);
-      opacity: 0;
-      animation: sheenGlow var(--dur, 3.2s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-    }
-    @keyframes sheenGlow {
-      0%, 100% { opacity: 0.08; transform: scale(0.75); }
-      50% { opacity: 0.95; transform: scale(1.25); }
-    }
+<title>Undangan Haflah Akhirussanah & Khotmil Qur'an XXVII</title>
 
-    /* Header / Kop Undangan */
-    .hero-banner {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, #eef5ec 0%, #ffffff 100%);
-      padding: 20px 16px 18px;
-      text-align: center;
-      border-top: 5px solid var(--accent);
-      border-bottom: 1px solid #e2ece0;
-    }
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.65),
-        transparent
-      );
-      transform: skewX(-22deg);
-      pointer-events: none;
-      animation: headerShine 5.5s ease-in-out infinite;
-    }
-    @keyframes headerShine {
-      0%, 70% { left: -120%; }
-      100% { left: 160%; }
-    }
-    .hero-banner small {
-      display: inline-block;
-      color: var(--accent);
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-    }
-    .hero-banner h1 {
-      font-size: 1.08rem;
-      line-height: 1.38;
-      margin: 8px 0 6px;
-      color: #16331e;
-    }
-    .hero-banner .kop-sub {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #2f5d3a;
-      margin-top: 2px;
-    }
-    .hero-banner .kop-lembaga {
-      display: block;
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #14361d;
-      margin-top: 2px;
-    }
-    .hero-banner .kop-alamat {
-      display: block;
-      font-size: 0.83rem;
-      font-weight: 500;
-      color: #3f5845;
-      margin-top: 2px;
-    }
-    .guest-box {
-      margin-top: 12px;
-      padding: 10px 14px;
-      background: linear-gradient(135deg, #e7f2e5 0%, #f6fbf4 50%, #e1efe0 100%);
-      border: 1px solid #c7dec3;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      line-height: 1.4;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-    .guest-box strong {
-      display: inline-block;
-      margin-top: 3px;
-      font-size: 1rem;
-      color: #15381e;
-    }
-    .scroll-hint {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: #3f6347;
-      font-weight: 600;
-      animation: pulseText 1.8s ease-in-out infinite;
-    }
-    @keyframes pulseText {
-      0%, 100% { opacity: 0.55; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(3px); }
-    }
+<style>
+:root {
+  --dark: #063d35;
+  --deep: #052b27;
+  --teal: #087e73;
+  --mint: #45b9a5;
+  --gold: #e8ce82;
+  --cream: #f5eed9;
+}
 
-    /* Gambar menyambung tanpa celah ke bawah */
-    .seamless-pages {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      line-height: 0;
-    }
-    .seamless-pages img {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 0;
-      padding: 0;
-      border: 0;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    /* Pemutar Musik Mengambang */
-    .audio-bar {
-      position: fixed;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 496px;
-      background: rgba(20, 34, 24, 0.94);
-      backdrop-filter: blur(6px);
-      color: #fff;
-      border: 1px solid rgba(245, 215, 110, 0.45);
-      border-radius: 999px;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      z-index: 25;
-    }
-    .audio-bar button {
-      border: 0;
-      background: linear-gradient(135deg, #fff3b0, #f5d76e 45%, #c99e28 100%);
-      color: #162419;
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 0 14px rgba(245, 215, 110, 0.55);
-    }
-    .audio-label {
-      font-size: 0.85rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  </style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(ellipse at top, #147e70, #063d35 55%, #021d1a);
+  color: var(--cream);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #0b5c50, #032b27 80%);
+  box-shadow: 0 0 45px #0008;
+}
+
+/* ORNAMEN ISLAMIC */
+
+.wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  z-index: 1;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 18px,
+      #d9c17b 19px,
+      transparent 20px 36px
+    );
+}
+
+/* HALAMAN PEMBUKA */
+
+.cover {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 48px 22px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 35%,
+      rgba(36, 151, 128, .35),
+      transparent 65%);
+}
+
+.arch {
+  position: absolute;
+  inset: 16px 12px;
+  border: 1px solid rgba(232,206,130,.65);
+  border-radius: 180px 180px 20px 20px;
+  pointer-events: none;
+}
+
+.arch::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(232,206,130,.25);
+  border-radius: inherit;
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 32px;
+  margin-bottom: 18px;
+  text-shadow: 0 0 15px #e8ce8266;
+}
+
+.cover-label {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.cover h1 {
+  font-size: clamp(23px, 6vw, 31px);
+  line-height: 1.45;
+  color: #fff3ce;
+  text-shadow: 0 3px 15px #0009;
+  margin-bottom: 16px;
+}
+
+.event-title {
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: bold;
+  color: var(--gold);
+  letter-spacing: .5px;
+  margin-bottom: 19px;
+}
+
+.kop-sub {
+  display: block;
+  font-size: 13px;
+  font-weight: normal;
+  color: #bce8d9;
+  margin-top: 8px;
+}
+
+.kop-lembaga {
+  display: block;
+  font-size: clamp(21px, 5.5vw, 29px);
+  font-weight: bold;
+  color: #f4d98d;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+.kop-alamat {
+  display: block;
+  font-size: 12px;
+  font-weight: normal;
+  color: #bce8d9;
+  margin-top: 6px;
+}
+
+.guest-box {
+  width: 100%;
+  max-width: 390px;
+  margin-top: 32px;
+  padding: 20px 14px;
+  border: 1px solid #d8bd70;
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    rgba(4,80,67,.85),
+    rgba(7,44,39,.95)
+  );
+  box-shadow:
+    inset 0 0 20px #65c6a522,
+    0 8px 25px #0004;
+  line-height: 1.8;
+}
+
+.guest-box .kepada {
+  font-size: 14px;
+  color: #d8c995;
+}
+
+.guest-box strong {
+  display: block;
+  color: #fff0c3;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+
+.open-btn {
+  position: relative;
+  margin-top: 35px;
+  padding: 15px 35px;
+  border: 1px solid #f5dfa0;
+  border-radius: 50px;
+  background: linear-gradient(
+    135deg,
+    #bba05b,
+    #f5dfa0,
+    #94743a
+  );
+  color: #123b32;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow:
+    0 0 20px #e8ce8277,
+    inset 0 2px 4px #fff9;
+  animation: buttonGlow 2.5s infinite;
+}
+
+@keyframes buttonGlow {
+  50% {
+    box-shadow: 0 0 30px #e8ce82aa;
+  }
+}
+
+.open-btn:active {
+  transform: scale(.96);
+}
+
+.hint {
+  color: #b5d7c8;
+  font-size: 11px;
+  margin-top: 14px;
+}
+
+/* AREA UNDANGAN */
+
+.invitation-content {
+  position: relative;
+  display: none;
+  z-index: 2;
+  overflow: hidden;
+  background: #073b34;
+  line-height: 0;
+}
+
+.invitation-content.show {
+  display: block;
+  animation: reveal .9s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FOTO UNDANGAN */
+
+.seamless-pages {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  line-height: 0;
+}
+
+.seamless-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+
+  /* Efek hijau toska pada foto */
+  filter:
+    sepia(.12)
+    saturate(.85)
+    hue-rotate(90deg)
+    brightness(.93)
+    contrast(1.04);
+}
+
+/* KILAU MELINTASI FOTO */
+
+.gloss-sweep {
+  position: absolute;
+  z-index: 5;
+  top: -20%;
+  left: -90%;
+  width: 55%;
+  height: 140%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255,255,255,.05) 35%,
+    rgba(255,255,255,.27) 50%,
+    rgba(190,255,237,.12) 60%,
+    transparent 100%
+  );
+
+  transform: rotate(12deg);
+  animation: glossMove 6s ease-in-out infinite;
+}
+
+@keyframes glossMove {
+  0% {
+    left: -90%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: .8;
+  }
+  100% {
+    left: 140%;
+    opacity: 0;
+  }
+}
+
+/* EFEK ASAP */
+
+.smoke-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.smoke {
+  position: absolute;
+  width: 220px;
+  height: 160px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(216,255,239,.20),
+    rgba(115,206,179,.09) 40%,
+    transparent 72%
+  );
+
+  filter: blur(22px);
+  opacity: .7;
+  animation: smokeMove 12s ease-in-out infinite alternate;
+}
+
+.smoke.one {
+  top: 15%;
+  left: -100px;
+}
+
+.smoke.two {
+  top: 45%;
+  right: -110px;
+  animation-delay: -5s;
+}
+
+.smoke.three {
+  top: 75%;
+  left: 5%;
+  animation-delay: -8s;
+}
+
+@keyframes smokeMove {
+  0% {
+    transform: translate(0, 20px) scale(.8) rotate(0deg);
+    opacity: .25;
+  }
+  50% {
+    opacity: .75;
+  }
+  100% {
+    transform: translate(100px, -35px) scale(1.5) rotate(25deg);
+    opacity: .3;
+  }
+}
+
+/* FOOTER */
+
+.footer {
+  position: relative;
+  z-index: 7;
+  text-align: center;
+  padding: 25px 15px;
+  color: var(--gold);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  border-top: 1px solid #d8bd70;
+  background: linear-gradient(135deg, #063d35, #021e1b);
+}
+
+.footer .ornament {
+  margin: 0;
+  font-size: 25px;
+}
+
+/* AKSESIBILITAS */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <!-- Lapisan Efek Mengkilap -->
-  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true">
-    <div class="gloss-sweep"></div>
-  </div>
 
-  <main class="wrap">
-    <section class="hero-banner">
-      <small>UNDANGAN KHUSUS ALUMNI · 26 JANUARI 2027</small>
-      <h1>
-        Haflah Akhirussanah
-        <span class="kop-sub">Pon Pes - Madrasah - TPQ</span>
-        <span class="kop-lembaga">HIDAYATUL MUBTADI'IEN</span>
-        <span class="kop-alamat">Simo - Kedungwaru - Tulungagung</span>
-      </h1>
-      <div class="guest-box">
-        Kepada Yth.<br />
-        <strong id="guestName">Alumni Pon Pes - Madrasah - TPQ<br />Hidayatul Mubtadi-ien Simo</strong>
-      </div>
-      <div class="scroll-hint">↓ Geser ke bawah untuk membaca undangan ↓</div>
-    </section>
+<main class="wrap">
 
-    <!-- Susunan Gambar Menyambung ke Bawah (Tanpa Jarak) -->
-    <div class="seamless-pages">
-      <img src="halaman-1.jpg" alt="Poster Haflah Akhirussanah PPHM Simo" loading="eager" />
-      <img src="halaman-2.jpg" alt="Undangan Resmi Alumni PPHM Simo" loading="lazy" />
-      <img src="halaman-3.jpg" alt="Rangkaian Acara dan Panitia" loading="lazy" />
+  <!-- HALAMAN PEMBUKA -->
+
+  <section class="cover" id="cover">
+
+    <div class="arch"></div>
+
+    <div class="ornament">۞</div>
+
+    <div class="cover-label">UNDANGAN</div>
+
+    <h1>
+      HAFLAH AKHIRUSSANAH
+      <br>
+      &amp; KHOTMIL QUR'AN KE-XXVII
+    </h1>
+
+    <div class="event-title">
+      <span class="kop-sub">
+        Pon Pes - Madrasah - TPQ
+      </span>
+
+      <span class="kop-lembaga">
+        HIDAYATUL MUBTADI'IEN
+      </span>
+
+      <span class="kop-alamat">
+        Simo - Kedungwaru - Tulungagung
+      </span>
     </div>
-  </main>
 
-  <div class="audio-bar">
-    <span class="audio-label" id="audioStatus">Memuat musik otomatis...</span>
-    <button type="button" id="toggleAudio">Putar Musik</button>
-  </div>
+    <div class="guest-box">
 
-  <audio id="bgm" src="musik.mp3" autoplay loop playsinline preload="auto"></audio>
+      <div class="kepada">Kepada Yth.</div>
 
-  <script>
-    // Ambil nama tamu/alumni dari parameter ?to=Nama+Alumni
-    const params = new URLSearchParams(window.location.search);
-    const to = params.get("to");
-    if (to && to.trim()) {
-      document.getElementById("guestName").textContent = to.trim();
-    }
+      <strong>
+        Seluruh Alumni
+        <br>
+        Pon Pes - Madrasah - TPQ
+        <br>
+        HIDAYATUL MUBTADI'IEN SIMO
+      </strong>
 
-    // Generate kilau mengkilap halus secara acak
-    const layer = document.getElementById("sparkleLayer");
-    const totalStars = 16;
-    for (let i = 0; i < totalStars; i++) {
-      const s = document.createElement("span");
-      s.className = "star";
-      s.style.left = (Math.random() * 94 + 3) + "%";
-      s.style.top = (Math.random() * 94 + 3) + "%";
-      s.style.setProperty("--dur", (2.4 + Math.random() * 2.4).toFixed(2) + "s");
-      s.style.setProperty("--delay", (Math.random() * 3.2).toFixed(2) + "s");
-      layer.appendChild(s);
-    }
+    </div>
 
-    // Kontrol Audio + Upaya Autoplay
-    const bgm = document.getElementById("bgm");
-    const btn = document.getElementById("toggleAudio");
-    const status = document.getElementById("audioStatus");
-    const START_AT = 0;
+    <button class="open-btn" id="openInvitation">
+      ۞ &nbsp; BUKA UNDANGAN &nbsp; ۞
+    </button>
 
-    function syncUI() {
-      if (bgm.paused) {
-        btn.textContent = "Putar Musik";
-        status.textContent = "Ketuk layar/tombol untuk memutar musik";
-      } else {
-        btn.textContent = "Jeda";
-        status.textContent = "Sedang memutar sholawat...";
-      }
-    }
+    <div class="hint">
+      Ketuk tombol untuk membuka undangan
+    </div>
 
-    async function tryPlayMusic() {
-      try {
-        if (START_AT > 0 && bgm.currentTime < START_AT) {
-          bgm.currentTime = START_AT;
-        }
-        await bgm.play();
-        syncUI();
-        return true;
-      } catch (e) {
-        syncUI();
-        return false;
-      }
-    }
+  </section>
 
-    btn.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      if (bgm.paused) {
-        await tryPlayMusic();
-      } else {
-        bgm.pause();
-        syncUI();
-      }
-    });
 
-    // Coba putar otomatis saat halaman siap & saat interaksi pertama di mana saja
-    window.addEventListener("DOMContentLoaded", () => {
-      tryPlayMusic();
-    });
-    window.addEventListener("load", () => {
-      if (bgm.paused) tryPlayMusic();
-    });
+  <!-- ISI UNDANGAN -->
 
-    let unlocked = false;
-    async function unlockOnce() {
-      if (unlocked) return;
-      const ok = await tryPlayMusic();
-      if (ok || !bgm.paused) {
-        unlocked = true;
-      }
-    }
-    ["pointerdown", "touchstart", "click", "scroll"].forEach((evt) => {
-      document.addEventListener(evt, unlockOnce, { passive: true });
-    });
+  <section class="invitation-content" id="invitation">
 
-    bgm.addEventListener("ended", syncUI);
-    bgm.addEventListener("pause", syncUI);
-    bgm.addEventListener("play", syncUI);
-  </script>
+    <div class="seamless-pages">
+
+      <img
+        src="halaman-1.jpg"
+        alt="Halaman pertama undangan"
+        loading="eager"
+      >
+
+      <img
+        src="halaman-2.jpg"
+        alt="Halaman kedua undangan"
+        loading="lazy"
+      >
+
+      <img
+        src="halaman-3.jpg"
+        alt="Halaman ketiga undangan"
+        loading="lazy"
+      >
+
+    </div>
+
+    <!-- EFEK KILAU -->
+
+    <div class="gloss-sweep"></div>
+
+    <!-- EFEK ASAP -->
+
+    <div class="smoke-layer">
+      <div class="smoke one"></div>
+      <div class="smoke two"></div>
+      <div class="smoke three"></div>
+    </div>
+
+    <footer class="footer">
+      <div class="ornament">۞</div>
+      HAFLAH AKHIRUSSANAH &amp; KHOTMIL QUR'AN KE-XXVII
+      <br>
+      HIDAYATUL MUBTADI'IEN SIMO
+    </footer>
+
+  </section>
+
+</main>
+
+
+<!-- MUSIK -->
+
+<audio
+  id="bgm"
+  src="musik.mp3"
+  loop
+  preload="auto"
+></audio>
+
+
+<script>
+
+const openButton = document.getElementById("openInvitation");
+const cover = document.getElementById("cover");
+const invitation = document.getElementById("invitation");
+const bgm = document.getElementById("bgm");
+
+let opened = false;
+
+openButton.addEventListener("click", async function () {
+
+  if (opened) return;
+
+  opened = true;
+
+  // Buka isi undangan
+  invitation.classList.add("show");
+
+  // Hilangkan halaman pembuka
+  cover.style.display = "none";
+
+  // Mulai musik setelah klik pengguna
+  try {
+    bgm.volume = 0.75;
+    await bgm.play();
+  } catch (error) {
+    console.log("Musik tidak dapat diputar:", error);
+  }
+
+  // Geser menuju isi undangan
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+});
+
+</script>
+
 </body>
 </html>
