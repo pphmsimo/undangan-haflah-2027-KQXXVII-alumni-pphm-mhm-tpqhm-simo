@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Alumni Haflah Akhirussanah - PPHM Simo</title>
+  <style>
+    :root {
+      --bg: #122116;
+      --accent: #2f5d3a;
+      --gold: #f5d76e;
+      --text: #1c241e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 0 0 92px;
+      overflow-x: hidden;
+    }
+    .wrap {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Efek Blink-Blink / Kilau Partikel Emas & Cahaya */
+    .sparkle-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #fffbe6 0%, #f5d76e 45%, rgba(245, 215, 110, 0) 75%);
+      border-radius: 50%;
+      box-shadow: 0 0 10px 2px rgba(245, 215, 110, 0.85);
+      opacity: 0;
+      animation: blinkStar var(--dur, 2.6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    .star::before,
+    .star::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: rgba(255, 250, 215, 0.9);
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+    }
+    .star::before { width: 16px; height: 1.5px; }
+    .star::after { width: 1.5px; height: 16px; }
+
+    @keyframes blinkStar {
+      0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.25) rotate(45deg); }
+    }
+
+    /* Header Sapaan Alumni */
+    .hero-banner {
+      background: linear-gradient(180deg, #eef5ec 0%, #ffffff 100%);
+      padding: 20px 16px 18px;
+      text-align: center;
+      border-top: 5px solid var(--accent);
+      border-bottom: 1px solid #e2ece0;
+    }
+    .hero-banner small {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+    .hero-banner h1 {
+      font-size: 1.18rem;
+      margin: 6px 0 4px;
+      color: #16331e;
+    }
+    .guest-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #e5f0e3;
+      border: 1px solid #cde0c9;
+      border-radius: 12px;
+      font-size: 0.94rem;
+    }
+    .guest-box strong {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 1.05rem;
+      color: #15381e;
+    }
+    .scroll-hint {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #3f6347;
+      font-weight: 600;
+      animation: pulseText 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(3px); }
+    }
+
+    /* Gambar menyambung tanpa celah ke bawah */
+    .seamless-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      line-height: 0;
+    }
+    .seamless-pages img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    /* Pemutar Musik Mengambang */
+    .audio-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 496px;
+      background: rgba(20, 34, 24, 0.94);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      border: 1px solid rgba(245, 215, 110, 0.35);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      z-index: 25;
+    }
+    .audio-bar button {
+      border: 0;
+      background: linear-gradient(135deg, #f5d76e, #d4af37);
+      color: #162419;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(245, 215, 110, 0.45);
+    }
+    .audio-label {
+      font-size: 0.85rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Lapisan Efek Blink-Blink -->
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="hero-banner">
+      <small>Undangan Khusus Alumni • 26 Januari 2027</small>
+      <h1>Haflah Akhirussanah PPHM Simo</h1>
+      <div class="guest-box">
+        Kepada Yth. Bapak/Ibu Alumni<br />
+        <strong id="guestName">Alumni Ponpes Hidayatul Mubtadi-ien</strong>
+      </div>
+      <div class="scroll-hint">↓ Geser ke bawah untuk membaca undangan ↓</div>
+    </section>
+
+    <!-- Susunan Gambar Menyambung ke Bawah (Tanpa Jarak) -->
+    <div class="seamless-pages">
+      <img src="halaman-1.jpg" alt="Poster Haflah Akhirussanah PPHM Simo" loading="eager" />
+      <img src="halaman-2.jpg" alt="Undangan Resmi Alumni PPHM Simo" loading="lazy" />
+      <img src="halaman-3.jpg" alt="Rangkaian Acara dan Panitia" loading="lazy" />
+    </div>
+  </main>
+
+  <div class="audio-bar">
+    <span class="audio-label" id="audioStatus">Musik latar siap diputar</span>
+    <button type="button" id="toggleAudio">Putar Musik</button>
+  </div>
+
+  <!-- Ubah angka START_AT di bawah jika ingin mulai dari detik reff (lebih rapi potong MP3 langsung) -->
+  <audio id="bgm" src="musik.mp3" loop preload="metadata"></audio>
+
+  <script>
+    // Ambil nama tamu/alumni dari parameter ?to=Nama+Alumni
+    const params = new URLSearchParams(window.location.search);
+    const to = params.get("to");
+    if (to && to.trim()) {
+      document.getElementById("guestName").textContent = to.trim();
+    }
+
+    // Generate bintang blink-blink secara acak
+    const layer = document.getElementById("sparkleLayer");
+    const totalStars = 28;
+    for (let i = 0; i < totalStars; i++) {
+      const s = document.createElement("span");
+      s.className = "star";
+      s.style.left = (Math.random() * 96 + 2) + "%";
+      s.style.top = (Math.random() * 96 + 2) + "%";
+      s.style.setProperty("--dur", (1.8 + Math.random() * 2.2).toFixed(2) + "s");
+      s.style.setProperty("--delay", (Math.random() * 3).toFixed(2) + "s");
+      layer.appendChild(s);
+    }
+
+    // Kontrol Audio
+    const bgm = document.getElementById("bgm");
+    const btn = document.getElementById("toggleAudio");
+    const status = document.getElementById("audioStatus");
+    const START_AT = 0; // Ubah misal ke 35 jika ingin lompat ke detik ke-35
+
+    function syncUI() {
+      if (bgm.paused) {
+        btn.textContent = "Putar Musik";
+        status.textContent = "Musik dijeda";
+      } else {
+        btn.textContent = "Jeda";
+        status.textContent = "Sedang memutar sholawat...";
+      }
+    }
+
+    btn.addEventListener("click", async () => {
+      try {
+        if (bgm.paused) {
+          if (START_AT > 0 && bgm.currentTime < START_AT) {
+            bgm.currentTime = START_AT;
+          }
+          await bgm.play();
+        } else {
+          bgm.pause();
+        }
+      } catch (e) {
+        status.textContent = "Ketuk ulang untuk memutar";
+      }
+      syncUI();
+    });
+
+    // Putar otomatis saat layar pertama kali disentuh/digeser jika belum menyala
+    let triedAuto = false;
+    window.addEventListener("touchstart", async () => {
+      if (!triedAuto && bgm.paused) {
+        triedAuto = true;
+        try {
+          if (START_AT > 0) bgm.currentTime = START_AT;
+          await bgm.play();
+          syncUI();
+        } catch (e) {}
+      }
+    }, { once: true });
+
+    bgm.addEventListener("ended", syncUI);
+    bgm.addEventListener("pause", syncUI);
+    bgm.addEventListener("play", syncUI);
+  </script>
+</body>
+</html>
