@@ -4,17 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Undangan Haflah Akhirussanah & Khotmil Qur'an XXVII</title>
 
 <style>
 :root {
-  --dark: #063d35;
-  --deep: #052b27;
-  --teal: #087e73;
-  --mint: #45b9a5;
-  --gold: #e8ce82;
-  --cream: #f5eed9;
+  --green-dark: #073f38;
+  --green: #087e70;
+  --green-light: #b8d9c9;
+  --gold: #e6c778;
+  --cream: #f8f5e9;
 }
 
 * {
@@ -23,18 +21,9 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   font-family: Georgia, 'Times New Roman', serif;
-  background:
-    radial-gradient(ellipse at top, #147e70, #063d35 55%, #021d1a);
-  color: var(--cream);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
+  background: var(--green-dark);
   overflow-x: hidden;
 }
 
@@ -43,369 +32,303 @@ body {
   width: 100%;
   max-width: 520px;
   min-height: 100vh;
+  margin: auto;
+  background: white;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at center, #0b5c50, #032b27 80%);
-  box-shadow: 0 0 45px #0008;
+  box-shadow: 0 0 35px #0007;
 }
 
-/* ORNAMEN ISLAMIC */
-
-.wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .12;
-  z-index: 1;
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      transparent 0 18px,
-      #d9c17b 19px,
-      transparent 20px 36px
-    );
-}
-
-/* HALAMAN PEMBUKA */
+/* COVER */
 
 .cover {
   position: relative;
-  z-index: 2;
   min-height: 100vh;
-  padding: 48px 22px 35px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+  padding: 45px 23px;
+  color: var(--cream);
+  overflow: hidden;
+
   background:
     radial-gradient(ellipse at 50% 35%,
-      rgba(36, 151, 128, .35),
-      transparent 65%);
+      #188f7b 0%,
+      #096b60 42%,
+      #06483f 75%,
+      #032e29 100%);
 }
 
-.arch {
+.cover::before {
+  content: "";
   position: absolute;
-  inset: 16px 12px;
-  border: 1px solid rgba(232,206,130,.65);
-  border-radius: 180px 180px 20px 20px;
+  inset: 13px;
+  border: 1px solid rgba(230,199,120,.7);
+  outline: 1px solid rgba(230,199,120,.25);
+  outline-offset: 6px;
   pointer-events: none;
 }
 
-.arch::before {
+.cover::after {
   content: "";
   position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(232,206,130,.25);
-  border-radius: inherit;
+  width: 160%;
+  height: 35%;
+  top: 30%;
+  left: -180%;
+  transform: rotate(-30deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.04),
+    rgba(255,255,255,.20),
+    transparent
+  );
+  animation: coverShine 6s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.ornament {
-  color: var(--gold);
-  font-size: 32px;
-  margin-bottom: 18px;
-  text-shadow: 0 0 15px #e8ce8266;
+@keyframes coverShine {
+  0%, 35% { left: -180%; }
+  85%, 100% { left: 130%; }
 }
 
-.cover-label {
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.label {
+  font-family: Arial, sans-serif;
   color: var(--gold);
   letter-spacing: 5px;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: bold;
-  margin-bottom: 18px;
+  margin-bottom: 27px;
 }
 
 .cover h1 {
   font-size: clamp(23px, 6vw, 31px);
-  line-height: 1.45;
-  color: #fff3ce;
-  text-shadow: 0 3px 15px #0009;
-  margin-bottom: 16px;
-}
-
-.event-title {
-  font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.5;
+  color: #fff9e9;
   font-weight: bold;
-  color: var(--gold);
-  letter-spacing: .5px;
-  margin-bottom: 19px;
+  text-shadow: 0 3px 12px #002b24;
 }
 
-.kop-sub {
+.cover h1 span {
   display: block;
-  font-size: 13px;
-  font-weight: normal;
-  color: #bce8d9;
-  margin-top: 8px;
 }
 
-.kop-lembaga {
-  display: block;
-  font-size: clamp(21px, 5.5vw, 29px);
-  font-weight: bold;
-  color: #f4d98d;
-  letter-spacing: 1px;
-  margin-top: 5px;
-}
-
-.kop-alamat {
-  display: block;
+.cover .sub {
+  font-family: Arial, sans-serif;
   font-size: 12px;
-  font-weight: normal;
-  color: #bce8d9;
-  margin-top: 6px;
+  letter-spacing: 2px;
+  color: #d8eadd;
+  margin-top: 28px;
+  font-weight: 500;
 }
 
-.guest-box {
-  width: 100%;
-  max-width: 390px;
-  margin-top: 32px;
-  padding: 20px 14px;
-  border: 1px solid #d8bd70;
-  border-radius: 15px;
+.cover .institution {
+  font-family: Georgia, serif;
+  font-size: clamp(21px, 5.5vw, 28px);
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--gold);
+  margin-top: 7px;
+  line-height: 1.3;
+}
+
+.cover .address {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #d5e7dc;
+  margin-top: 9px;
+}
+
+.gold-line {
+  width: 105px;
+  height: 1px;
   background: linear-gradient(
-    135deg,
-    rgba(4,80,67,.85),
-    rgba(7,44,39,.95)
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
   );
-  box-shadow:
-    inset 0 0 20px #65c6a522,
-    0 8px 25px #0004;
-  line-height: 1.8;
+  margin: 27px auto;
 }
 
-.guest-box .kepada {
-  font-size: 14px;
-  color: #d8c995;
-}
-
-.guest-box strong {
-  display: block;
-  color: #fff0c3;
-  font-size: 17px;
+.recipient {
+  border: 1px solid rgba(230,199,120,.65);
+  background: rgba(255,255,255,.07);
+  border-radius: 12px;
+  padding: 17px 12px;
+  width: 100%;
+  max-width: 370px;
   line-height: 1.7;
-  margin-top: 5px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #f4f0df;
+}
+
+.recipient .to {
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+
+.recipient strong {
+  display: block;
+  font-size: 15px;
+  color: white;
+  margin: 3px 0;
 }
 
 .open-btn {
-  position: relative;
+  display: inline-block;
   margin-top: 35px;
-  padding: 15px 35px;
-  border: 1px solid #f5dfa0;
+  padding: 15px 34px;
+  border: 1px solid #fff0bd;
   border-radius: 50px;
   background: linear-gradient(
     135deg,
-    #bba05b,
-    #f5dfa0,
-    #94743a
+    #f5e2a5,
+    #d6b45e,
+    #f5e2a5
   );
-  color: #123b32;
-  font-size: 15px;
+  color: #12483b;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
   font-weight: bold;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
   cursor: pointer;
-  box-shadow:
-    0 0 20px #e8ce8277,
-    inset 0 2px 4px #fff9;
-  animation: buttonGlow 2.5s infinite;
-}
-
-@keyframes buttonGlow {
-  50% {
-    box-shadow: 0 0 30px #e8ce82aa;
-  }
+  box-shadow: 0 5px 22px #001e19a0;
+  transition: .3s;
 }
 
 .open-btn:active {
   transform: scale(.96);
 }
 
-.hint {
-  color: #b5d7c8;
-  font-size: 11px;
-  margin-top: 14px;
+/* ORNAMEN COVER */
+
+.ornament {
+  color: rgba(230,199,120,.65);
+  font-size: 28px;
+  letter-spacing: 9px;
+  margin-bottom: 22px;
 }
 
-/* AREA UNDANGAN */
+.bottom-ornament {
+  margin-top: 30px;
+  margin-bottom: 0;
+}
 
-.invitation-content {
-  position: relative;
+/* ISI UNDANGAN */
+
+.invitation {
   display: none;
-  z-index: 2;
-  overflow: hidden;
-  background: #073b34;
-  line-height: 0;
+  background: white;
+  animation: appear 1s ease;
 }
 
-.invitation-content.show {
+.invitation.show {
   display: block;
-  animation: reveal .9s ease;
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* FOTO UNDANGAN */
-
-.seamless-pages {
+.pages {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0;
   line-height: 0;
 }
 
-.seamless-pages img {
-  display: block;
+.pages img {
   width: 100%;
   height: auto;
+  display: block;
   margin: 0;
-  border: 0;
-
-  /* Efek hijau toska pada foto */
-  filter:
-    sepia(.12)
-    saturate(.85)
-    hue-rotate(90deg)
-    brightness(.93)
-    contrast(1.04);
+  padding: 0;
+  border: none;
 }
 
-/* KILAU MELINTASI FOTO */
+/* KILAU DI ATAS FOTO */
 
-.gloss-sweep {
-  position: absolute;
-  z-index: 5;
-  top: -20%;
-  left: -90%;
-  width: 55%;
-  height: 140%;
-  pointer-events: none;
-
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    rgba(255,255,255,.05) 35%,
-    rgba(255,255,255,.27) 50%,
-    rgba(190,255,237,.12) 60%,
-    transparent 100%
-  );
-
-  transform: rotate(12deg);
-  animation: glossMove 6s ease-in-out infinite;
-}
-
-@keyframes glossMove {
-  0% {
-    left: -90%;
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: .8;
-  }
-  100% {
-    left: 140%;
-    opacity: 0;
-  }
-}
-
-/* EFEK ASAP */
-
-.smoke-layer {
+.shimmer {
   position: absolute;
   inset: 0;
-  z-index: 6;
-  overflow: hidden;
+  z-index: 3;
   pointer-events: none;
+  overflow: hidden;
 }
 
-.smoke {
+.shimmer::after {
+  content: "";
   position: absolute;
-  width: 220px;
-  height: 160px;
-  border-radius: 50%;
-
-  background: radial-gradient(
-    ellipse,
-    rgba(216,255,239,.20),
-    rgba(115,206,179,.09) 40%,
-    transparent 72%
+  top: -30%;
+  left: -100%;
+  width: 55%;
+  height: 160%;
+  transform: rotate(18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.48),
+    rgba(245,215,110,.13),
+    transparent
   );
-
-  filter: blur(22px);
-  opacity: .7;
-  animation: smokeMove 12s ease-in-out infinite alternate;
+  animation: photoShine 5s ease-in-out infinite;
 }
 
-.smoke.one {
-  top: 15%;
-  left: -100px;
+@keyframes photoShine {
+  0% { left: -100%; }
+  100% { left: 160%; }
 }
 
-.smoke.two {
-  top: 45%;
-  right: -110px;
-  animation-delay: -5s;
+/* PANAH PETUNJUK */
+
+.scroll-arrow {
+  position: absolute;
+  z-index: 5;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: arrowDown 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.5));
 }
 
-.smoke.three {
-  top: 75%;
-  left: 5%;
-  animation-delay: -8s;
+.scroll-arrow svg {
+  width: 38px;
+  height: 38px;
+  stroke: white;
+  stroke-width: 2.5;
+  fill: none;
 }
 
-@keyframes smokeMove {
-  0% {
-    transform: translate(0, 20px) scale(.8) rotate(0deg);
-    opacity: .25;
+@keyframes arrowDown {
+  0%, 100% {
+    transform: translate(-50%, 0);
+    opacity: .5;
   }
   50% {
-    opacity: .75;
-  }
-  100% {
-    transform: translate(100px, -35px) scale(1.5) rotate(25deg);
-    opacity: .3;
+    transform: translate(-50%, 10px);
+    opacity: 1;
   }
 }
-
-/* FOOTER */
-
-.footer {
-  position: relative;
-  z-index: 7;
-  text-align: center;
-  padding: 25px 15px;
-  color: var(--gold);
-  font-size: 12px;
-  line-height: 1.8;
-  letter-spacing: 1px;
-  border-top: 1px solid #d8bd70;
-  background: linear-gradient(135deg, #063d35, #021e1b);
-}
-
-.footer .ornament {
-  margin: 0;
-  font-size: 25px;
-}
-
-/* AKSESIBILITAS */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
 }
@@ -416,105 +339,84 @@ body {
 
 <main class="wrap">
 
-  <!-- HALAMAN PEMBUKA -->
+  <!-- HALAMAN COVER -->
 
   <section class="cover" id="cover">
 
-    <div class="arch"></div>
+    <div class="cover-content">
 
-    <div class="ornament">۞</div>
+      <div class="ornament">✧ ❖ ✧</div>
 
-    <div class="cover-label">UNDANGAN</div>
+      <div class="label">UNDANGAN</div>
 
-    <h1>
-      HAFLAH AKHIRUSSANAH
-      <br>
-      &amp; KHOTMIL QUR'AN KE-XXVII
-    </h1>
+      <h1>
+        HAFLAH AKHIRUSSANAH
+        <span>& KHOTMIL QUR'AN</span>
+        <span>KE-XXVII</span>
+      </h1>
 
-    <div class="event-title">
-      <span class="kop-sub">
-        Pon Pes - Madrasah - TPQ
-      </span>
+      <div class="gold-line"></div>
 
-      <span class="kop-lembaga">
+      <div class="sub">
+        PON PES - MADRASAH - TPQ
+      </div>
+
+      <div class="institution">
         HIDAYATUL MUBTADI'IEN
-      </span>
+      </div>
 
-      <span class="kop-alamat">
+      <div class="address">
         Simo - Kedungwaru - Tulungagung
-      </span>
-    </div>
+      </div>
 
-    <div class="guest-box">
+      <div class="gold-line"></div>
 
-      <div class="kepada">Kepada Yth.</div>
-
-      <strong>
+      <div class="recipient">
+        <div class="to">Kepada Yth.</div>
         Seluruh Alumni
-        <br>
-        Pon Pes - Madrasah - TPQ
-        <br>
-        HIDAYATUL MUBTADI'IEN SIMO
-      </strong>
+
+        <strong>Pon Pes - Madrasah - TPQ</strong>
+
+        <strong>HIDAYATUL MUBTADI'IEN SIMO</strong>
+      </div>
+
+      <button class="open-btn" id="openInvitation">
+        BUKA UNDANGAN
+      </button>
+
+      <div class="ornament bottom-ornament">✧ ❖ ✧</div>
 
     </div>
-
-    <button class="open-btn" id="openInvitation">
-      ۞ &nbsp; BUKA UNDANGAN &nbsp; ۞
-    </button>
-
-    <div class="hint">
-      Ketuk tombol untuk membuka undangan
-    </div>
-
   </section>
 
 
   <!-- ISI UNDANGAN -->
 
-  <section class="invitation-content" id="invitation">
+  <section class="invitation" id="invitation">
 
-    <div class="seamless-pages">
+    <div class="pages">
 
-      <img
-        src="halaman-1.jpg"
-        alt="Halaman pertama undangan"
-        loading="eager"
-      >
+      <img src="halaman-1.jpg"
+           alt="Halaman pertama undangan"
+           loading="eager">
 
-      <img
-        src="halaman-2.jpg"
-        alt="Halaman kedua undangan"
-        loading="lazy"
-      >
+      <img src="halaman-2.jpg"
+           alt="Halaman kedua undangan"
+           loading="lazy">
 
-      <img
-        src="halaman-3.jpg"
-        alt="Halaman ketiga undangan"
-        loading="lazy"
-      >
+      <img src="halaman-3.jpg"
+           alt="Halaman ketiga undangan"
+           loading="lazy">
+
+      <div class="shimmer"></div>
+
+      <div class="scroll-arrow">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 9l7 7 7-7"/>
+        </svg>
+      </div>
 
     </div>
-
-    <!-- EFEK KILAU -->
-
-    <div class="gloss-sweep"></div>
-
-    <!-- EFEK ASAP -->
-
-    <div class="smoke-layer">
-      <div class="smoke one"></div>
-      <div class="smoke two"></div>
-      <div class="smoke three"></div>
-    </div>
-
-    <footer class="footer">
-      <div class="ornament">۞</div>
-      HAFLAH AKHIRUSSANAH &amp; KHOTMIL QUR'AN KE-XXVII
-      <br>
-      HIDAYATUL MUBTADI'IEN SIMO
-    </footer>
 
   </section>
 
@@ -523,44 +425,37 @@ body {
 
 <!-- MUSIK -->
 
-<audio
-  id="bgm"
-  src="musik.mp3"
-  loop
-  preload="auto"
-></audio>
+<audio id="bgm"
+       src="musik.mp3"
+       loop
+       preload="auto"></audio>
 
 
 <script>
 
-const openButton = document.getElementById("openInvitation");
+// TOMBOL BUKA UNDANGAN
+
+const openBtn = document.getElementById("openInvitation");
 const cover = document.getElementById("cover");
 const invitation = document.getElementById("invitation");
 const bgm = document.getElementById("bgm");
 
-let opened = false;
+openBtn.addEventListener("click", async function() {
 
-openButton.addEventListener("click", async function () {
-
-  if (opened) return;
-
-  opened = true;
-
-  // Buka isi undangan
-  invitation.classList.add("show");
-
-  // Hilangkan halaman pembuka
-  cover.style.display = "none";
-
-  // Mulai musik setelah klik pengguna
+  // Mulai musik dari interaksi tombol
   try {
-    bgm.volume = 0.75;
     await bgm.play();
   } catch (error) {
-    console.log("Musik tidak dapat diputar:", error);
+    console.log("Musik belum dapat diputar:", error);
   }
 
-  // Geser menuju isi undangan
+  // Sembunyikan cover
+  cover.style.display = "none";
+
+  // Tampilkan isi undangan
+  invitation.classList.add("show");
+
+  // Mulai dari bagian atas undangan
   window.scrollTo({
     top: 0,
     behavior: "smooth"
